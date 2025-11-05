@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      MONGODB_URI: mongodb://mongo:27017/3d-viewer
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-key}
+      NEXT_PUBLIC_API_URL: http://localhost:3000
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
+
+  mongo:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: 3d-viewer
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
